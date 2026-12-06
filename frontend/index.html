@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Melody Bites | Food Discovery Map</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">🍅</span>
+            <span>Melody <b>Bites</b></span>
+        </a>
+
+        <div class="top-location">
+            <span>📍</span>
+            <span>Melody Market, G-6 Islamabad</span>
+        </div>
+
+        <a href="#explore" class="nav-link">Explore Food Spots <span>↗</span></a>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR LOCAL FOOD GUIDE
+                </div>
+
+                <h1>
+                    Good food.<br>
+                    <span>Great places.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover delicious places around Melody Market.
+                    From your favourite restaurants to cosy cafes,
+                    find your next food destination.
+                </p>
+
+                <a href="#explore" class="hero-button">
+                    Explore food spots <span>↓</span>
+                </a>
+
+                <div class="hero-note">
+                    <span>🍴</span>
+                    <span>25 food spots to discover</span>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="food-circle">
+                    <span class="floating-food food-one">🍕</span>
+                    <span class="floating-food food-two">🍔</span>
+                    <span class="floating-food food-three">🍟</span>
+                    <span class="floating-food food-four">🥤</span>
+                    <span class="food-main">🍝</span>
+                </div>
+
+                <div class="floating-label">
+                    <span>❤️</span>
+                    <div>
+                        <b>Made for food lovers</b>
+                        <small>Explore. Discover. Enjoy.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section" id="explore">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">THE FOOD SCENE</span>
+                    <h2>A little taste of Melody</h2>
+                </div>
+                <p>Explore the food destinations around you.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card stat-total">
+                    <div class="stat-top">
+                        <span>Total food spots</span>
+                        <span class="stat-icon">🍽️</span>
+                    </div>
+                    <div class="stat-number" id="totalCount">0</div>
+                    <small>Places on the map</small>
+                </div>
+
+                <div class="stat-card stat-restaurant">
+                    <div class="stat-top">
+                        <span>Restaurants</span>
+                        <span class="stat-icon">🍕</span>
+                    </div>
+                    <div class="stat-number" id="restaurantCount">0</div>
+                    <small>Meals and more</small>
+                </div>
+
+                <div class="stat-card stat-cafe">
+                    <div class="stat-top">
+                        <span>Cafes</span>
+                        <span class="stat-icon">☕</span>
+                    </div>
+                    <div class="stat-number" id="cafeCount">0</div>
+                    <small>Coffee and refreshment</small>
+                </div>
+
+                <div class="stat-card stat-bbq">
+                    <div class="stat-top">
+                        <span>BBQ spots</span>
+                        <span class="stat-icon">🍢</span>
+                    </div>
+                    <div class="stat-number" id="bbqCount">0</div>
+                    <small>Grilled goodness</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="explore-section">
+            <div class="section-heading explore-heading">
+                <div>
+                    <span class="section-tag">FIND YOUR NEXT BITE</span>
+                    <h2>Explore food spots</h2>
+                </div>
+                <span class="live-label">
+                    <span class="live-dot"></span>
+                    LIVE DATABASE
+                </span>
+            </div>
+
+            <div class="explore-layout">
+
+                <aside class="places-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Food destinations</h3>
+                            <p id="resultCount">Loading places...</p>
+                        </div>
+                        <span class="panel-food-icon">🥘</span>
+                    </div>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search a food place..."
+                        >
+                    </div>
+
+                    <div class="filter-heading">CATEGORIES</div>
+
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="All">
+                            All <span>✦</span>
+                        </button>
+                        <button class="filter-btn" data-category="Restaurant">
+                            🍕 Restaurants
+                        </button>
+                        <button class="filter-btn" data-category="Cafe">
+                            ☕ Cafes
+                        </button>
+                        <button class="filter-btn" data-category="BBQ">
+                            🍢 BBQ
+                        </button>
+                    </div>
+
+                    <div class="places-list" id="placesList">
+                        <div class="loading-message">
+                            <span>🍳</span>
+                            <p>Preparing your food map...</p>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="map-panel">
+                    <div class="map-topbar">
+                        <div>
+                            <h3>Melody Market Map</h3>
+                            <p>Discover food locations across G-6</p>
+                        </div>
+                        <span class="map-pin-icon">📍</span>
+                    </div>
+
+                    <div id="map"></div>
+
+                    <div class="map-legend">
+                        <span><i class="legend-dot restaurant-dot"></i> Restaurants</span>
+                        <span><i class="legend-dot cafe-dot"></i> Cafes</span>
+                        <span><i class="legend-dot bbq-dot"></i> BBQ</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bottom-banner">
+            <div class="banner-icon">🍟</div>
+            <div>
+                <h2>Good food is always worth finding.</h2>
+                <p>Explore the flavours of Melody Market, one location at a time.</p>
+            </div>
+            <span class="banner-decoration">🍕</span>
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="#" class="footer-brand">🍅 Melody Bites</a>
+        <p>Developed using PostgreSQL · PostGIS · Node.js · Leaflet</p>
+        <p>Study Area: Melody Market, G-6, Islamabad</p>
+        <span class="footer-love">MADE WITH ❤️ FOR FOOD LOVERS</span>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
